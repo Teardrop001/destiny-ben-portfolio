@@ -1,15 +1,1 @@
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#primary-nav');
-if (menuButton && nav) {
-  menuButton.addEventListener('click', () => {
-    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!expanded));
-    nav.classList.toggle('open', !expanded);
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    menuButton.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
-  }));
-}
-const year = document.querySelector('#year');
-if (year) year.textContent = new Date().getFullYear();
+const menu=document.querySelector('.menu');const nav=document.querySelector('#nav');if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}))}const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();const progress=document.querySelector('#progress');const update=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',update,{passive:true});update();const reveal=document.querySelectorAll('.interest-card,.timeline article,.project,.education-list article');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});reveal.forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
